@@ -1,7 +1,7 @@
 import "../DeleteModal/DeleteModal.css";
 import closeIcon from "../../images/modal_form-close.png";
 
-function deleteItemModal({ isOpen, handleCloseClick, handleDeleteItem }) {
+function DeleteItemModal({ isOpen, handleCloseClick, handleDeleteItem }) {
   return (
     <div className={`modal ${isOpen ? "modal__opened" : ""}`}>
       <div className="delete__modal-content">
@@ -33,4 +33,4 @@ function deleteItemModal({ isOpen, handleCloseClick, handleDeleteItem }) {
   );
 }
 
-export default deleteItemModal;
+export default DeleteItemModal;
