@@ -1,0 +1,132 @@
+{
+  "items": [
+    {
+      "_id": 1,
+      "name": "Boot",
+      "weather": "cold",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Boot.png?etag=0953a2ea59f1c6ebc832fabacdc9c70e",
+      "id": "Uqse_AEe5ok"
+    },
+    {
+      "_id": 2,
+      "name": "Cap",
+      "weather": "hot",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Cap.png?etag=f3dad389b22909cafa73cff9f9a3d591",
+      "id": "NGxFkVHoAfw"
+    },
+    {
+      "_id": 3,
+      "name": "Coat",
+      "weather": "cold",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Coat.png?etag=298717ed89d5e40b1954a1831ae0bdd4",
+      "id": "egpPy77caFA"
+    },
+    {
+      "_id": 4,
+      "name": "Dress",
+      "weather": "hot",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Dress.png?etag=1f9cd32a311ab139cab43494883720bf",
+      "id": "6ATOZINMR14"
+    },
+    {
+      "_id": 5,
+      "name": "Hoodie",
+      "weather": "cold",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Hoodie.png?etag=5f52451d0958ccb1016c78a45603a4e8",
+      "id": "m9dDTkoFN10"
+    },
+    {
+      "_id": 6,
+      "name": "Jacket",
+      "weather": "cold",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Jacket.png?etag=f4bb188deaa25ac84ce2338be2d404ad",
+      "id": "KH9njU1FLtM"
+    },
+    {
+      "_id": 9,
+      "name": "Sandals",
+      "weather": "hot",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Sandals.png?etag=9bea85a77c0306586d2b71a33b626d41",
+      "id": "sYAHcJD0vqg"
+    },
+    {
+      "_id": 10,
+      "name": "Scarf",
+      "weather": "cold",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Scarf.png?etag=74efbee93810c926b5507e862c6cb76c",
+      "id": "kZqLSvrfkes"
+    },
+    {
+      "_id": 11,
+      "name": "Shorts",
+      "weather": "hot",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Shorts.png?etag=d728c496643f610de8d8fea92dd915ba",
+      "id": "xrr3FtlVW_U"
+    },
+    {
+      "_id": 12,
+      "name": "Skirt",
+      "weather": "hot",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Skirt.png?etag=27a6bea7e1b63218820d615876fa31d1",
+      "id": "2onLeloiLMc"
+    },
+    {
+      "_id": 14,
+      "name": "Sunglasses",
+      "weather": "hot",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/Sunglasses.png?etag=a1bced9e331d36cb278c45df51150432",
+      "id": "kJOC1tibFQQ"
+    },
+    {
+      "_id": 16,
+      "name": "T-Shirt",
+      "weather": "hot",
+      "imageUrl": "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/wtwr-project/T-Shirt.png?etag=44ed1963c44ab19cd2f5011522c5fc09",
+      "id": "mQUvyxF-FX8"
+    },
+    {
+      "name": "Coat",
+      "imageUrl": "https://th.bing.com/th/id/OIP.fRgS9TFCRDC-rgj15hg1CQHaIb?w=183&h=208&c=7&r=0&o=7&dpr=1.4&pid=1.7&rm=3",
+      "weather": "warm",
+      "_id": 17,
+      "id": "liFuzTHz8ew"
+    },
+    {
+      "name": "Justin",
+      "imageUrl": "https://www.bing.com/images/search?view=detailV2&ccid=tw27u9lW&id=7E8BE6F905C9B9F839799E7E5D8FA9D0427BF613&thid=OIP.tw27u9lWodWfs_2z8-olOQHaLH&mediaurl=https%3a%2f%2fimages.squarespace-cdn.com%2fcontent%2fv1%2f5a182fa2e5dd5b3614f9907b%2f1644662988895-324QY48QII48KH65261M%2fjohn%252Bpow_-22.jpg&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.b70dbbbbd956a1d59fb3fdb3f3ea2539%3frik%3dE%252fZ7QtCpj11%252bng%26pid%3dImgRaw%26r%3d0&exph=1638&expw=1092&q=birds+of+prey&FORM=IRPRST&ck=971075D2741704615124448A6A5C9170&selectedIndex=1&itb=0",
+      "weather": "warm",
+      "id": "Q9BU_LL8G9U"
+    },
+    {
+      "name": "Justin",
+      "imageUrl": "https://www.bing.com/images/search?view=detailV2&ccid=tw27u9lW&id=7E8BE6F905C9B9F839799E7E5D8FA9D0427BF613&thid=OIP.tw27u9lWodWfs_2z8-olOQHaLH&mediaurl=https%3a%2f%2fimages.squarespace-cdn.com%2fcontent%2fv1%2f5a182fa2e5dd5b3614f9907b%2f1644662988895-324QY48QII48KH65261M%2fjohn%252Bpow_-22.jpg&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.b70dbbbbd956a1d59fb3fdb3f3ea2539%3frik%3dE%252fZ7QtCpj11%252bng%26pid%3dImgRaw%26r%3d0&exph=1638&expw=1092&q=birds+of+prey&FORM=IRPRST&ck=971075D2741704615124448A6A5C9170&selectedIndex=1&itb=0",
+      "weather": "hot",
+      "id": "bPznQxbQFF8"
+    },
+    {
+      "name": "Test Shirt",
+      "imageUrl": "https://example.com/test.jpg",
+      "weather": "hot",
+      "id": "t1DcyLplzJQ"
+    },
+    {
+      "name": "sdfa",
+      "imageUrl": "https://www.bing.com/images/search?view=detailV2&ccid=tw27u9lW&id=7E8BE6F905C9B9F839799E7E5D8FA9D0427BF613&thid=OIP.tw27u9lWodWfs_2z8-olOQHaLH&mediaurl=https%3a%2f%2fimages.squarespace-cdn.com%2fcontent%2fv1%2f5a182fa2e5dd5b3614f9907b%2f1644662988895-324QY48QII48KH65261M%2fjohn%252Bpow_-22.jpg&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.b70dbbbbd956a1d59fb3fdb3f3ea2539%3frik%3dE%252fZ7QtCpj11%252bng%26pid%3dImgRaw%26r%3d0&exph=1638&expw=1092&q=birds+of+prey&FORM=IRPRST&ck=971075D2741704615124448A6A5C9170&selectedIndex=1&itb=0",
+      "weather": "warm",
+      "id": "ENd2mk3CnvI"
+    },
+    {
+      "name": "sdfa",
+      "imageUrl": "https://www.bing.com/images/search?view=detailV2&ccid=tw27u9lW&id=7E8BE6F905C9B9F839799E7E5D8FA9D0427BF613&thid=OIP.tw27u9lWodWfs_2z8-olOQHaLH&mediaurl=https%3a%2f%2fimages.squarespace-cdn.com%2fcontent%2fv1%2f5a182fa2e5dd5b3614f9907b%2f1644662988895-324QY48QII48KH65261M%2fjohn%252Bpow_-22.jpg&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.b70dbbbbd956a1d59fb3fdb3f3ea2539%3frik%3dE%252fZ7QtCpj11%252bng%26pid%3dImgRaw%26r%3d0&exph=1638&expw=1092&q=birds+of+prey&FORM=IRPRST&ck=971075D2741704615124448A6A5C9170&selectedIndex=1&itb=0",
+      "weather": "hot",
+      "id": "u3Qssn_CD1Y"
+    },
+    {
+      "name": "raincoat",
+      "imageUrl": "https://img.freepik.com/premium-psd/raincoat-transparent-background_1305733-7171.jpg",
+      "weather": "cold",
+      "_id": 18
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

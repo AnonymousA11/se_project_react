@@ -1,0 +1,54 @@
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("../vendor/CabinetGrotesk_Complete/Fonts/OTF/CabinetGrotesk-Bold.otf")
+    format("truetype");
+  font-weight: 700;
+  font-style: bold;
+}
+
+.item-card {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  width: 323px;
+}
+
+.item-card:hover{
+  cursor: pointer;
+}
+
+.item-card__description {
+  visibility: hidden;
+  font-size: 14px;
+  color: #333;
+  margin-top: 10px;
+}
+
+.item-card__image {
+  border-radius: 5%;
+  border-style: solid;
+  height: 100%;
+  width: 100%;
+  color: grey;
+}
+
+
+
+.item-card__name {
+  position: absolute;
+  top: 16px;
+  transform: translateX(-50%);
+  width: 88px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: grey;
+  border-radius: 4px;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  margin: 0;
+}

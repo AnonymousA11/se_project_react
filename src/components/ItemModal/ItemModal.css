@@ -1,0 +1,85 @@
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("../vendor/CabinetGrotesk_Complete/Fonts/OTF/CabinetGrotesk-Bold.otf")
+    format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+.modal__item-image {
+width: 498px;
+height: 440px;
+top: 106px;
+left: 471px;
+opacity: 1;
+border-radius:20px 20px 0 0;
+
+}
+
+.modal__close-icon {
+  position: absolute;
+  height: 20px;
+  top: -6px;
+  right: -8px;
+  width: 20px;
+  opacity: 1;
+  border-width: 2px;
+}
+
+.delete-Btn {
+  position:relative; 
+  color:#FF4D00;
+  background: transparent;
+  background-image: none;
+  border-style:none;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 600;
+  font-style: bold;
+  font-size: 18px;
+  top:-104px;
+  left:-22px;
+  align-self: flex-end; 
+}
+
+.delete-Btn:hover {
+  cursor:pointer;
+}
+
+.modal__footer {
+  display:flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  line-height: 25px;
+  padding:0 0 0 20px;
+  height: auto;
+  width: auto;
+  border-radius: 20px;
+
+}
+
+.modal__caption {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0%;
+}
+
+.modal__weather {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0%;
+}
+
+.modal__description {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0%;
+}

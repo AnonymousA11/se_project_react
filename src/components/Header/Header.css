@@ -1,0 +1,169 @@
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("../vendor/CabinetGrotesk_Complete/Fonts/OTF/CabinetGrotesk-Bold.otf")
+    format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+.header__menu-button:hover {
+    cursor: pointer;
+  }
+
+@media screen and (max-width: 375px) and (max-height: 887px) {
+  .header {
+    display: flex;
+    width: 343px;
+    height: 44px;
+    align-items: center;
+    padding: 20px 40px;
+    margin: 0 auto;
+  }
+
+  .header__logo {
+    height: 40px;
+    width: 89px;
+    margin-right: 24px;
+  }
+
+  .header__add-clothes-button {
+    display: none;
+    border-style: none;
+    background-color: transparent;
+    font-family: "Cabinet Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: 0%;
+  }
+
+  .header__add-clothes-button:hover {
+    display: none;
+    cursor: pointer;
+  }
+
+  .header__user-avatar {
+    display: none;
+    position: relative;
+    left: 25px;
+  }
+
+  .header__container {
+    display: flex;
+    width: 343px;
+    height: 44px;
+    flex-direction: row;
+    align-items: center;
+    margin-left: -35px;
+  }
+
+  .header__date-and-location {
+    font-family: "Cabinet Grotesk", sans-serif;
+    white-space: nowrap;
+    width: 343px;
+    height: 44px;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 19px;
+    line-height: 24px;
+  }
+
+  .header__menu-button {
+    display: flex;
+    border-style: none;
+    background-color: transparent;
+  }
+
+   .header__menu-button:hover {
+    cursor: pointer;
+  }
+
+  .header__user-container {
+    font-family: "Cabinet Grotesk", sans-serif;
+    display: flex;
+    gap: 15px;
+    font-style: bold;
+    font-weight: 700;
+    font-size: 20px;
+    align-items: center;
+    margin-left: auto;
+    margin-right: -15px;
+    height: 25px;
+    top: 8px;
+    left: 1015px;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 20px 40px;
+  height: 40px;
+  margin: 0 auto;
+}
+
+.header__logo {
+  height: 40px;
+  width: 89px;
+  margin-right: 24px;
+}
+
+.header__add-clothes-button {
+  border-style: none;
+  background-color: transparent;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0%;
+}
+
+.header__add-clothes-button:hover {
+  cursor: pointer;
+}
+
+.header__user-avatar {
+  position: relative;
+  left: 25px;
+}
+
+.header__container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-left: -35px;
+}
+
+.header__date-and-location {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 19px;
+  line-height: 24px;
+}
+
+.header__user-container {
+  font-family: "Cabinet Grotesk", sans-serif;
+  display: flex;
+  gap: 15px;
+  font-style: bold;
+  font-weight: 700;
+  font-size: 20px;
+  align-items: center;
+  margin-left: auto;
+  margin-right: -15px;
+  height: 25px;
+  top: 8px;
+  left: 1015px;
+}
+
+.header__nav-link {
+  color: black;
+  text-decoration: none;
+}
+
+.header__menu-button {
+    display: flex;
+    border-style: none;
+    background-color: transparent;
+  }

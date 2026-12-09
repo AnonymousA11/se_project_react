@@ -1,0 +1,26 @@
+.clothes-section__row {
+    display:flex;
+    gap:15px;
+    
+   
+    
+}
+
+.clothes-section__row button{
+    border-style: none;
+    color:#00000099;
+    background-color: transparent;
+    font-family: "Cabinet Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: 0%;
+}
+
+.clothes-section__items{
+    display: grid;
+    gap: 10px; /* optional: spacing between cells */
+    grid-gap: 20px;
+    padding: 0;
+}
+

@@ -1,0 +1,25 @@
+.sidebar__profile{
+    flex-direction:row-reverse;
+    gap:16px;
+    align-items:center;
+}
+
+.sidebar{
+  display:flex;
+}
+
+.sidebar__avatar {
+  margin-left: 12px;
+  flex: 0 0 40px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  display:block;
+}
+
+.sidebar__user-name {
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+

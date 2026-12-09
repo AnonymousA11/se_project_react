@@ -1,0 +1,110 @@
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("../vendor/CabinetGrotesk_Complete/Fonts/OTF/CabinetGrotesk-Bold.otf")
+    format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal__opened {
+  display: flex;
+  visibility: visible;
+}
+
+.delete__modal-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.delete__modal__submit-button {
+  position: relative;
+  color: #ff4d00;
+  top: -2px;
+  background: transparent;
+  background-image: none;
+  border-style: none;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+  font-style: bold;
+  font-size: 20px;
+  align-self: center;
+}
+
+.delete__modal-cancel {
+  font-family: "Cabinet Grotesk", sans-serif;
+  position: relative;
+  top: 20px;
+  background: transparent;
+  background-image: none;
+  border-style: none;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0%;
+}
+
+.delete__modal-cancel:hover {
+  cursor: pointer;
+}
+
+.delete__modal-text {
+  font-family: "Cabinet Grotesk", sans-serif;
+  position: relative;
+  top: -30px;
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0%;
+  text-align: center;
+}
+
+.delete__modal__submit-button:hover {
+  cursor: pointer;
+}
+
+.modal__close-btn {
+  position: absolute;
+  height: 20px;
+  top: -6px;
+  right: -8px;
+  width: 20px;
+  opacity: 1;
+  border-width: 2px;
+  background-color: transparent;
+  border-style: none;
+}
+
+.modal__close-btn:hover {
+  cursor: pointer;
+}
+
+.delete__modal-content {
+  background-color: #fff;
+  width: 670px;
+  height: 280px;
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 10px;
+  margin: 0 auto;
+  border-radius: 20px;
+}
