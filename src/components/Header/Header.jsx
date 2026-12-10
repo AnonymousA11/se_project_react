@@ -12,11 +12,13 @@ function Header({ onAddButtonClick, weatherData, onMenuButtonClick }) {
   });
 
   return (
-    <NavLink className="header__nav-link" to="/Profile">
+    
     <header className="header">
       <div className="header__container">
        
+          <NavLink to="/">
           <img className="header__logo" src={logo} alt="Logo" />
+        </NavLink>
        
         <p className="header__date-and-location">
           {currentDate}, {weatherData.city}
@@ -42,9 +44,12 @@ function Header({ onAddButtonClick, weatherData, onMenuButtonClick }) {
           <p className="header__user-name">Terrence Tegegne</p>
         
       </div>
+
+      <NavLink className="header__nav-link" to="/Profile">
       <img className="header__user-avatar" src={avatar} alt="User Avatar" />
+      </NavLink>
     </header>
-    </NavLink>
+   
   );
 }
 
