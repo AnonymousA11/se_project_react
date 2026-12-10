@@ -15,9 +15,9 @@ function Header({ onAddButtonClick, weatherData, onMenuButtonClick }) {
     <NavLink className="header__nav-link" to="/Profile">
     <header className="header">
       <div className="header__container">
-        <NavLink to="/">
+       
           <img className="header__logo" src={logo} alt="Logo" />
-        </NavLink>
+       
         <p className="header__date-and-location">
           {currentDate}, {weatherData.city}
         </p>
