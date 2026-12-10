@@ -12,6 +12,7 @@ function Header({ onAddButtonClick, weatherData, onMenuButtonClick }) {
   });
 
   return (
+    <NavLink className="header__nav-link" to="/Profile">
     <header className="header">
       <div className="header__container">
         <NavLink to="/">
@@ -37,12 +38,13 @@ function Header({ onAddButtonClick, weatherData, onMenuButtonClick }) {
           +Add clothes
         </button>
 
-        <NavLink className="header__nav-link" to="/Profile">
+        
           <p className="header__user-name">Terrence Tegegne</p>
-        </NavLink>
+        
       </div>
       <img className="header__user-avatar" src={avatar} alt="User Avatar" />
     </header>
+    </NavLink>
   );
 }
 
