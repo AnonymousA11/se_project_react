@@ -1,4 +1,4 @@
-import { useForm } from "../../hooks/useForm.js";
+import { useFormWithValidation } from "../../hooks/useFormWithValidation.js";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 import closeIcon from "../../images/modal_form-close.png";
 
@@ -9,17 +9,32 @@ const AddItemModal = ({ isOpen, onAddItem, handleCloseClick }) => {
     weather: "",
   };
 
-  const { values, handleChange, resetForm } = useForm(defaultValues);
+  const {
+    values,
+    errors,
+    handleChange,
+    validateForm,
+    resetForm,
+  } = useFormWithValidation(defaultValues);
 
   function handleSubmit(evt) {
     evt.preventDefault();
-    onAddItem(values);
-    resetForm();
+
+    if (!validateForm()) {
+      return;
+    }
+
+    onAddItem(values).then((wasAdded) => {
+      if (wasAdded) {
+        resetForm();
+      }
+    });
   }
 
   return (
     <ModalWithForm
       onSubmit={handleSubmit}
+      onInvalid={validateForm}
       isOpen={isOpen}
       title="New Garment"
       name="new-card"
@@ -31,27 +46,35 @@ const AddItemModal = ({ isOpen, onAddItem, handleCloseClick }) => {
         type="button"
       >
         {" "}
-        <img src={closeIcon}></img>
+        <img alt="Close" src={closeIcon}></img>
       </button>
       <label htmlFor="name" className="modal__label">
         Name
         <input
-          className="modal__input"
+          className={`modal__input ${errors.name ? "modal__input_invalid" : ""}`}
           type="text"
           name="name"
           id="name"
           placeholder="Name"
           minLength="1"
           maxLength="30"
+          required
           value={values.name}
           onChange={handleChange}
-          
+          aria-invalid={Boolean(errors.name)}
         />
+        {errors.name && (
+          <span className="modal__input-error" aria-live="polite">
+            {errors.name}
+          </span>
+        )}
       </label>
-      <label  className="modal__label">
+      <label className="modal__label">
         Image
         <input
-          className="modal__input modal__input_type_url"
+          className={`modal__input modal__input_type_url ${
+            errors.imageUrl ? "modal__input_invalid" : ""
+          }`}
           type="url"
           name="imageUrl"
           id="clothing-link"
@@ -59,10 +82,19 @@ const AddItemModal = ({ isOpen, onAddItem, handleCloseClick }) => {
           required
           value={values.imageUrl}
           onChange={handleChange}
-          
+          aria-invalid={Boolean(errors.imageUrl)}
         />
+        {errors.imageUrl && (
+          <span className="modal__input-error" aria-live="polite">
+            {errors.imageUrl}
+          </span>
+        )}
       </label>
-      <fieldset className="modal__radio-buttons">
+      <fieldset
+        className={`modal__radio-buttons ${
+          errors.weather ? "modal__radio-buttons_invalid" : ""
+        }`}
+      >
         <legend className="modal__legend">Select the weather type:</legend>
 
         <input
@@ -73,7 +105,8 @@ const AddItemModal = ({ isOpen, onAddItem, handleCloseClick }) => {
           checked={values.weather === "hot"}
           type="radio"
           name="weather"
-          
+          required
+          aria-invalid={Boolean(errors.weather)}
         />
         <label htmlFor="hot" className="modal__label modal__label_type_radio">
           Hot
@@ -88,6 +121,7 @@ const AddItemModal = ({ isOpen, onAddItem, handleCloseClick }) => {
           checked={values.weather === "warm"}
           type="radio"
           name="weather"
+          aria-invalid={Boolean(errors.weather)}
         />
         <label htmlFor="warm" className="modal__label modal__label_type_radio">
           Warm
@@ -102,11 +136,17 @@ const AddItemModal = ({ isOpen, onAddItem, handleCloseClick }) => {
           value="cold"
           onChange={handleChange}
           name="weather"
+          aria-invalid={Boolean(errors.weather)}
         />
         <label htmlFor="cold" className="modal__label modal__label_type_radio">
           Cold
         </label>
         <br />
+        {errors.weather && (
+          <span className="modal__input-error" aria-live="polite">
+            {errors.weather}
+          </span>
+        )}
       </fieldset>
     </ModalWithForm>
   );

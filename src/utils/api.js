@@ -9,9 +9,9 @@ export const handleServerResponse = (res) => {
 
 export const getItems = () => {
   return fetch(`${baseUrl}/items`, { headers }).then(handleServerResponse);
-}; 
+};
 
-export const addItem = ({name, imageUrl, weather}) => {
+export const addItem = ({ name, imageUrl, weather }) => {
   return fetch(`${baseUrl}/items`, {
     method: "POST",
     headers,
@@ -20,7 +20,12 @@ export const addItem = ({name, imageUrl, weather}) => {
       imageUrl,
       weather,
     }),
-  }).then(handleServerResponse);
+  })
+    .then(handleServerResponse)
+    .then((data) => {
+      resetForm();
+      return data;
+    });
 };
 
 export const deleteItem = (id) => {
@@ -29,4 +34,3 @@ export const deleteItem = (id) => {
     headers,
   }).then(handleServerResponse);
 };
-

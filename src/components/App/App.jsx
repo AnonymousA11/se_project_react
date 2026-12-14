@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import { getItems, addItem, deleteItem } from "../../utils/api.js";
-import { location, apiKey } from "../../utils/constants.js";
+import { apiKey } from "../../utils/constants.js";
 import "../App/App.css";
 import "../Header/Header.css";
 import "../Main/Main.css";
@@ -18,7 +18,8 @@ import AddItemModal from "../AddItemModal/AddItemModal.jsx";
 import WeatherCard from "../WeatherCard/WeatherCard.jsx";
 import { getWeather, filterWeatherData } from "../../utils/weatherApi.js";
 import CurrentTemperatureUnitContext from "../../contexts/currentTemperatureUnitContext.js";
-import { requestFormReset } from "react-dom";
+
+const getItemId = (item) => item.id ?? item._id;
 
 const App = () => {
   const [weatherData, setWeatherData] = useState({
@@ -41,11 +42,25 @@ const App = () => {
     setActiveModal("");
   };
 
+  useEffect(() => {
+    if (!activeModal) return;
+
+    const handleEscClose = (e) => {
+      if (e.key === "Escape") {
+        closeAllModals();
+      }
+    };
+
+    document.addEventListener("keydown", handleEscClose);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscClose);
+    };
+  }, [activeModal]);
+
   const handleDeleteClick = () => {
     setActiveModal("delete_confirmation");
   };
-
- 
 
   const onAddItem = (inputValues) => {
     const newCardData = {
@@ -54,23 +69,41 @@ const App = () => {
       weather: inputValues.weather,
     };
 
-    addItem(newCardData)
+    return addItem(newCardData)
       .then((data) => {
         setClothingItems([data, ...clothingItems]);
         closeAllModals();
+        return true;
       })
       .catch((err) => {
         console.error(err);
+        return false;
       });
   };
 
   useEffect(() => {
-    getWeather(location, apiKey)
-      .then((data) => {
-        const filteredData = filterWeatherData(data);
-        setWeatherData(filteredData);
-      })
-      .catch(console.error);
+    if (!navigator.geolocation) {
+      console.error("Geolocation is not supported by this browser.");
+    } else {
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          const userLocation = {
+            latitude: coords.latitude,
+            longitude: coords.longitude,
+          };
+
+          getWeather(userLocation, apiKey)
+            .then((data) => {
+              const filteredData = filterWeatherData(data);
+              setWeatherData(filteredData);
+            })
+            .catch(console.error);
+        },
+        (error) => {
+          console.error("Error getting geolocation:", error);
+        },
+      );
+    }
 
     getItems()
       .then((data) => {
@@ -96,9 +129,16 @@ const App = () => {
   };
 
   const handleDeleteItem = (id) => {
+    if (id === undefined || id === null) {
+      console.error("Cannot delete an item without an ID.");
+      return;
+    }
+
     deleteItem(id)
       .then(() => {
-        const updatedItems = clothingItems.filter((item) => item._id !== id);
+        const updatedItems = clothingItems.filter(
+          (item) => getItemId(item) !== id,
+        );
 
         setClothingItems(updatedItems);
         handleCloseClick();
@@ -108,87 +148,83 @@ const App = () => {
       });
   };
 
-  
-
   return (
-    <>
-      <CurrentTemperatureUnitContext.Provider
-        value={{ currentTemperatureUnit, handleToggleSwitchChange }}
-      >
-        <div className="page">
-          <div className="page__content">
-            <Header
-              onAddButtonClick={onAddButtonClick}
-              weatherData={weatherData}
+    <CurrentTemperatureUnitContext.Provider
+      value={{ currentTemperatureUnit, handleToggleSwitchChange }}
+    >
+      <div className="page">
+        <div className="page__content">
+          <Header
+            onAddButtonClick={onAddButtonClick}
+            weatherData={weatherData}
+          />
+
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Main
+                  weatherData={weatherData}
+                  handleCardClick={handleCardClick}
+                  clothingItems={clothingItems}
+                />
+              }
             />
 
-            <Routes>
-              <Route
-                path="/"
-                element={
-                  <Main
-                    weatherData={weatherData}
-                    handleCardClick={handleCardClick}
-                    clothingItems={clothingItems}
-                    currentTemperatureUnit={currentTemperatureUnit}
-                  />
-                }
-              />
-
-              <Route
-                path="/profile"
-                element={
-                  <Profile
-                    clothingItems={clothingItems}
-                    onCardClick={handleCardClick}
-                  />
-                }
-              />
-
-              <Route
-                path="/ClothesSection"
-                element={
-                  <ClothesSection
-                    clothingItems={clothingItems}
-                    onCardClick={handleCardClick}
-                  />
-                }
-              />
-
-              <Route
-                path="SideBar"
-                element={<SideBar username="Terrence Tegegne" />}
-              />
-            </Routes>
-            <AddItemModal
-              buttonText="Add garment"
-              title="New garment"
-              activeModal={activeModal}
-              handleCloseClick={handleCloseClick}
-              isOpen={activeModal === "add_garment"}
-              onAddItem={onAddItem}
+            <Route
+              path="/profile"
+              element={
+                <Profile
+                  clothingItems={clothingItems}
+                  onCardClick={handleCardClick}
+                  onAddButtonClick={onAddButtonClick}
+                />
+              }
             />
 
-            <ItemModal
-              activeModal={activeModal}
-              card={selectedCard}
-              handleCloseClick={handleCloseClick}
-              handleDeleteItem={handleDeleteItem}
-              handleDeleteClick={handleDeleteClick}
+            <Route
+              path="/ClothesSection"
+              element={
+                <ClothesSection
+                  clothingItems={clothingItems}
+                  onCardClick={handleCardClick}
+                  onAddButtonClick={onAddButtonClick}
+                />
+              }
             />
 
-            <DeleteItemModal
-              isOpen={activeModal === "delete_confirmation"}
-              handleCloseClick={handleCloseClick}
-              handleDeleteItem={() => handleDeleteItem(selectedCard._id)}
+            <Route
+              path="SideBar"
+              element={<SideBar username="Terrence Tegegne" />}
             />
+          </Routes>
+          <AddItemModal
+            buttonText="Add garment"
+            title="New garment"
+            activeModal={activeModal}
+            handleCloseClick={handleCloseClick}
+            isOpen={activeModal === "add_garment"}
+            onAddItem={onAddItem}
+          />
 
-            
-            <Footer />
-          </div>
+          <ItemModal
+            activeModal={activeModal}
+            card={selectedCard}
+            handleCloseClick={handleCloseClick}
+            handleDeleteItem={handleDeleteItem}
+            handleDeleteClick={handleDeleteClick}
+          />
+
+          <DeleteItemModal
+            isOpen={activeModal === "delete_confirmation"}
+            handleCloseClick={handleCloseClick}
+            handleDeleteItem={() => handleDeleteItem(getItemId(selectedCard))}
+          />
+
+          <Footer />
         </div>
-      </CurrentTemperatureUnitContext.Provider>
-    </>
+      </div>
+    </CurrentTemperatureUnitContext.Provider>
   );
 };
 

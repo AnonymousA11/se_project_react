@@ -1,19 +1,10 @@
-import {location, apiKey} from "./constants.js";
 import dayClear from "../images/day/clear.png";
 import nightClear from "../images/night/clear.png";
-
+import { handleServerResponse } from "./api.js";
 
 export const getWeather = (location, apiKey) => {
-  return fetch(`
-        https://api.openweathermap.org/data/2.5/weather?lat=${location.latitude}&lon=${location.longitude}&units=imperial&appid=${apiKey}`).then(
-    (res) => {
-      if (res.ok) {
-        return res.json();
-      } else {
-        return Promise.reject(`Error: ${res.status}`);
-      }
-    },
-  );
+  const url = `https://api.openweathermap.org/data/2.5/weather?lat=${location.latitude}&lon=${location.longitude}&units=imperial&appid=${apiKey}`;
+  return fetch(url).then(handleServerResponse);
 };
 
 
@@ -22,13 +13,13 @@ export const defaultWeatherOptions = {
   day: {
     day: true,
     condition: "clear",
-    url: "../images/day/clear.png",
+    url: dayClear,
   },
 
   night: {
     day: false,
     condition: "clear",
-    url: "../images/night/clear.png",
+    url: nightClear,
   },
 };
 

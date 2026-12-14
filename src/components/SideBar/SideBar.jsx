@@ -1,9 +1,6 @@
 import "../SideBar/SideBar.css";
 import avatar from "/src/images/Avatar.png";
-import logo from "/src/images/Logo.svg";
-import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
-import ClothesSection from "../ClothesSection/ClothesSection";
-import { defaultClothingItems } from "../../utils/constants"; 
+
 
 
 

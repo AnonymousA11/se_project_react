@@ -1,8 +1,4 @@
 export const apiKey = "f97ee8230e1e5787e853b5bacad7bce7";
-export const location = {
-  latitude: 42.2808,
-  longitude: -83.743,
-};
 
 export const weatherOptions = [
   {

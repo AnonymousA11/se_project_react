@@ -11,7 +11,7 @@ function DeleteItemModal({ isOpen, handleCloseClick, handleDeleteItem }) {
           type="button"
         >
           {" "}
-          <img src={closeIcon}></img>
+          <img src={closeIcon}alt="Close"></img>
         </button>
         <p className="delete__modal-text">
           <span>Are you sure you want to delete this item?</span>

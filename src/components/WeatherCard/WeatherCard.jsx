@@ -1,8 +1,5 @@
 import "../WeatherCard/WeatherCard.css";
-import {
-  filterWeatherData,
-  defaultWeatherOptions,
-} from "../../utils/weatherApi.js";
+import { defaultWeatherOptions } from "../../utils/weatherApi.js";
 import CurrentTemperatureUnitContext from "../../contexts/currentTemperatureUnitContext.js";
 import { useContext } from "react";
 import { weatherOptions } from "../../utils/constants.js";
@@ -34,7 +31,7 @@ function WeatherCard({ weatherData }) {
       <img
         className="weather-card__image"
         src={weatherOption.url}
-        alt={`Card Showing ${weatherOptions?.day ? "day" : "night"} time ${weatherOptions?.condition}`}
+        alt={`Weather: ${weatherOption.condition} ${weatherData.isDay ? "day" : "night"}`}
       />
     </section>
   );

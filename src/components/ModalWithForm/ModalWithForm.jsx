@@ -10,6 +10,7 @@ function ModalWithForm({
   isOpen,
   handleCloseClick,
   onSubmit,
+  onInvalid,
 }) {
   return (
     <div
@@ -24,9 +25,13 @@ function ModalWithForm({
           type="button"
         >
           {" "}
-          <img src={closeIcon}></img>
+          <img alt="Close" src={closeIcon}></img>
         </button>
-        <form onSubmit= {onSubmit} className="modal__form">
+        <form
+          onSubmit={onSubmit}
+          onInvalid={onInvalid}
+          className="modal__form"
+        >
           {children}
 
           <button className="modal__submit-button" type="submit">
