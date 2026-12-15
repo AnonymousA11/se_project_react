@@ -132,6 +132,12 @@
       "weather": "cold",
       "_id": 18,
       "id": "18"
+    },
+    {
+      "name": "raincoat",
+      "imageUrl": "https://img.freepik.com/premium-psd/raincoat-transparent-background_1305733-7171.jpg",
+      "weather": "cold",
+      "_id": 19
     }
   ],
   "$schema": "../node_modules/json-server/schema.json"

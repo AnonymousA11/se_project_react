@@ -33,7 +33,9 @@ function Header({ onAddButtonClick, weatherData, onMenuButtonClick }) {
           +Add clothes
         </button>
 
-        <p className="header__user-name">Terrence Tegegne</p>
+        <NavLink className="header__nav-link" to="/profile">
+          <span className="header__user-name">Terrence Tegegne</span>
+        </NavLink>
       </div>
 
       <NavLink className="header__nav-link" to="/profile">

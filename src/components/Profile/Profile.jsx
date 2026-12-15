@@ -12,7 +12,7 @@ export default function Profile ({
     return (
     
     <section className="profile">
-        <SideBar  username={username}/>
+        <SideBar />
         <ClothesSection
             clothingItems={clothingItems}
             onCardClick={onCardClick}

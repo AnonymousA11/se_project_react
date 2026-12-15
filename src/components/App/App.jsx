@@ -195,7 +195,7 @@ const App = () => {
 
             <Route
               path="SideBar"
-              element={<SideBar username="Terrence Tegegne" />}
+              element={<SideBar />}
             />
           </Routes>
           <AddItemModal

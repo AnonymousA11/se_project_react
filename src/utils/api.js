@@ -20,12 +20,7 @@ export const addItem = ({ name, imageUrl, weather }) => {
       imageUrl,
       weather,
     }),
-  })
-    .then(handleServerResponse)
-    .then((data) => {
-      resetForm();
-      return data;
-    });
+  }).then(handleServerResponse);
 };
 
 export const deleteItem = (id) => {
