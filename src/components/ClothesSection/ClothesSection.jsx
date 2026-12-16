@@ -20,7 +20,7 @@ export default function ClothesSection({
           {clothingItems.map((item) => {
             return (
               <ItemCard
-                key={item.id ?? item._id}
+                key={item._id}
                 item={item}
                 onCardClick={onCardClick}
               />

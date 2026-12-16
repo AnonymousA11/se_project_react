@@ -19,8 +19,6 @@ import WeatherCard from "../WeatherCard/WeatherCard.jsx";
 import { getWeather, filterWeatherData } from "../../utils/weatherApi.js";
 import CurrentTemperatureUnitContext from "../../contexts/currentTemperatureUnitContext.js";
 
-const getItemId = (item) => item.id ?? item._id;
-
 const App = () => {
   const [weatherData, setWeatherData] = useState({
     type: "cold",
@@ -137,7 +135,7 @@ const App = () => {
     deleteItem(id)
       .then(() => {
         const updatedItems = clothingItems.filter(
-          (item) => getItemId(item) !== id,
+          (item) => item._id !== id,
         );
 
         setClothingItems(updatedItems);
@@ -182,21 +180,6 @@ const App = () => {
               }
             />
 
-            <Route
-              path="/ClothesSection"
-              element={
-                <ClothesSection
-                  clothingItems={clothingItems}
-                  onCardClick={handleCardClick}
-                  onAddButtonClick={onAddButtonClick}
-                />
-              }
-            />
-
-            <Route
-              path="SideBar"
-              element={<SideBar />}
-            />
           </Routes>
           <AddItemModal
             buttonText="Add garment"
@@ -218,7 +201,7 @@ const App = () => {
           <DeleteItemModal
             isOpen={activeModal === "delete_confirmation"}
             handleCloseClick={handleCloseClick}
-            handleDeleteItem={() => handleDeleteItem(getItemId(selectedCard))}
+            handleDeleteItem={() => handleDeleteItem(selectedCard._id)}
           />
 
           <Footer />

@@ -37,6 +37,7 @@ const AddItemModal = ({ isOpen, onAddItem, handleCloseClick }) => {
       onInvalid={validateForm}
       isOpen={isOpen}
       title="New Garment"
+      buttonText="Add garment"
       name="new-card"
       handleCloseClick={handleCloseClick}
     >

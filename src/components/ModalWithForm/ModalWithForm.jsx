@@ -36,7 +36,6 @@ function ModalWithForm({
 
           <button className="modal__submit-button" type="submit">
             {buttonText}
-            Add garment
           </button>
         </form>
       </div>
