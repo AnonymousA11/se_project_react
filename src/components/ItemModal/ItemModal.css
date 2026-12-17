@@ -21,7 +21,8 @@ border-radius:20px 20px 0 0;
 }
 
 .delete-Btn {
-  position:relative; 
+  grid-column: 2;
+  grid-row: 1;
   color:#FF4D00;
   background: transparent;
   background-image: none;
@@ -30,9 +31,8 @@ border-radius:20px 20px 0 0;
   font-weight: 600;
   font-style: bold;
   font-size: 18px;
-  top:-104px;
-  left:-22px;
-  align-self: flex-end; 
+  justify-self: end;
+  margin-right: 20px;
 }
 
 .delete-Btn:hover {
@@ -40,33 +40,41 @@ border-radius:20px 20px 0 0;
 }
 
 .modal__footer {
-  display:flex;
-  flex-direction: column;
+  display:grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
   background-color: #ffffff;
   line-height: 25px;
   padding:0 0 0 20px;
-  height: auto;
+  height: 77px;
   width: auto;
   border-radius: 20px;
+  margin:10px;
 
 }
 
 .modal__caption {
+  grid-column: 1;
+  grid-row: 1;
   font-family: "Cabinet Grotesk", sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 20px;
   line-height: 24px;
   letter-spacing: 0%;
+  margin: 0;
 }
 
 .modal__weather {
+  grid-column: 1 / -1;
+  grid-row: 2;
   font-family: "Cabinet Grotesk", sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 20px;
   line-height: 24px;
   letter-spacing: 0%;
+  margin: 0;
 }
 
 .modal__description {

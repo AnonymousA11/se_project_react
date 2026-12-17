@@ -18,7 +18,7 @@ const ItemCard = ({ item, onCardClick }) => {
         src={item.imageUrl}
         alt={item.name}
       />
-      <p className="item-card__description">This is an item card component.</p>
+
     </li>
   );
 };

@@ -25,7 +25,7 @@ function WeatherCard({ weatherData }) {
   return (
     <section className="weatherCard">
       <p className="weather-card__temp">
-        Today is {weatherData.temp[currentTemperatureUnit]} &deg;
+       {weatherData.temp[currentTemperatureUnit]} &deg;
         {currentTemperatureUnit}{" "}
       </p>
       <img

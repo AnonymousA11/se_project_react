@@ -1,3 +1,8 @@
+.weatherCard {
+  position: relative;
+}
+
+
 
 .weather-card__temp {
   font-family: "Cabinet Grotesk", sans-serif;
@@ -5,9 +10,13 @@
   font-size: 36px;
   line-height: 40px;
   position: absolute;
-  top: 63px;
+  top: 20px;
   left: 16px;
   color: white;
+  margin:0;
+
+
+ 
 }
 
 .weather-card__image {

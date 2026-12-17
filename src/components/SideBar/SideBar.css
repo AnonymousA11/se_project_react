@@ -1,7 +1,8 @@
 .sidebar__profile{
-    flex-direction:row-reverse;
-    gap:16px;
-    align-items:center;
+  display:flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .sidebar{
@@ -9,7 +10,6 @@
 }
 
 .sidebar__avatar {
-  margin-left: 12px;
   flex: 0 0 40px;
   height: 56px;
   border-radius: 50%;
@@ -21,5 +21,6 @@
   font-size: 20px;
   font-weight: 700;
   white-space: nowrap;
+  line-height:50px;
 }
 
